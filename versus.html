@@ -1,0 +1,89 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TEKKEN-X | 1 VS 1</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="game-body" data-mode="versus">
+
+<header class="game-header">
+  <a href="index.html" class="back-button">◀ MENU</a>
+  <h1>TEKKEN<span>-X</span></h1>
+  <div class="mode-label">1 VS 1 PLAYER</div>
+</header>
+
+<main class="game-container">
+  <div class="scoreboard">
+    <div class="player-info">
+      <b>KAZUYA-X</b>
+      <div class="health-track"><div id="hp1" class="health-fill red-fill"></div></div>
+      <small>PLAYER 1</small>
+    </div>
+
+    <div class="center-score">
+      <div id="round">ROUND 1</div>
+      <div id="timer">60</div>
+      <small id="status">READY</small>
+    </div>
+
+    <div class="player-info enemy-info">
+      <b>JIN-V</b>
+      <div class="health-track"><div id="hp2" class="health-fill blue-fill"></div></div>
+      <small>PLAYER 2</small>
+    </div>
+  </div>
+
+  <div class="arena">
+    <canvas id="game" width="1000" height="560"></canvas>
+    <div id="announcement" class="announcement">
+      <h2>PLAYER VS PLAYER</h2>
+      <p>CHOOSE YOUR FIGHTER AND BEGIN</p>
+      <button id="start" class="start-button">START FIGHT</button>
+    </div>
+  </div>
+
+  <div class="game-actions">
+    <button id="pause" class="utility-button">Ⅱ PAUSE</button>
+    <button id="restart" class="utility-button">↻ RESTART</button>
+    <button id="sound" class="utility-button">♫ SOUND ON</button>
+  </div>
+
+  <div class="controls two-controls">
+    <div>
+      <b>PLAYER 1 — KAZUYA-X</b>
+      <p>A / D = Move | W = Jump | S = Guard</p>
+      <p>J = Punch | K = Kick | L = Special</p>
+      <div class="touch-pad">
+        <button data-key="KeyA">◀</button>
+        <button data-key="KeyW">▲</button>
+        <button data-key="KeyS">GUARD</button>
+        <button data-key="KeyD">▶</button>
+        <button data-key="KeyJ">PUNCH</button>
+        <button data-key="KeyK">KICK</button>
+        <button data-key="KeyL">SPECIAL</button>
+      </div>
+    </div>
+
+    <div>
+      <b>PLAYER 2 — JIN-V</b>
+      <p>← / → = Move | ↑ = Jump | ↓ = Guard</p>
+      <p>1 = Punch | 2 = Kick | 3 = Special</p>
+      <div class="touch-pad">
+        <button data-key="ArrowLeft">◀</button>
+        <button data-key="ArrowUp">▲</button>
+        <button data-key="ArrowDown">GUARD</button>
+        <button data-key="ArrowRight">▶</button>
+        <button data-key="Numpad1">PUNCH</button>
+        <button data-key="Numpad2">KICK</button>
+        <button data-key="Numpad3">SPECIAL</button>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script src="game.js"></script>
+</body>
+</html>

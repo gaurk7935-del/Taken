@@ -1,0 +1,579 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TEKKEN-X | Ultimate Fighting Arena</title>
+
+<link rel="stylesheet" href="style.css">
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  overflow-x: hidden;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  color: white;
+  background: #070a13;
+}
+
+/* BACKGROUND */
+
+.background {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background:
+    radial-gradient(ellipse at 50% 70%, #70233b 0%, transparent 45%),
+    radial-gradient(ellipse at 15% 15%, #173c66 0%, transparent 40%),
+    linear-gradient(140deg, #050711, #15152b, #080b15);
+}
+
+.background::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(#ffffff08 1px, transparent 1px),
+    linear-gradient(90deg, #ffffff08 1px, transparent 1px);
+  background-size: 45px 45px;
+  transform: perspective(500px) rotateX(55deg) scale(1.7);
+  transform-origin: center bottom;
+  opacity: .5;
+}
+
+.background::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse, transparent 20%, #000b 100%);
+}
+
+/* NAVBAR */
+
+.navbar {
+  min-height: 75px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 6%;
+  background: #080b14c9;
+  border-bottom: 1px solid #ffffff22;
+  backdrop-filter: blur(12px);
+}
+
+.logo {
+  font-size: 29px;
+  font-weight: 1000;
+  font-style: italic;
+  letter-spacing: 3px;
+  text-shadow: 0 0 15px #ff315b;
+}
+
+.logo span {
+  color: #ff315b;
+}
+
+.nav-links {
+  display: flex;
+  gap: 25px;
+}
+
+.nav-links a {
+  color: #cbd5e1;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.nav-links a:hover {
+  color: #ff315b;
+}
+
+/* HERO */
+
+.hero {
+  width: 92%;
+  max-width: 1150px;
+  min-height: 570px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 25px;
+}
+
+.hero-content {
+  padding: 35px 0;
+}
+
+.tag {
+  display: inline-block;
+  color: #fb7185;
+  border: 1px solid #fb315e88;
+  background: #fb315e17;
+  padding: 9px 14px;
+  font-size: 10px;
+  letter-spacing: 3px;
+  border-radius: 30px;
+  margin-bottom: 22px;
+}
+
+.hero h1 {
+  font-size: clamp(52px, 8vw, 95px);
+  font-weight: 1000;
+  line-height: .95;
+  font-style: italic;
+  letter-spacing: -3px;
+  text-shadow: 0 5px 20px #000;
+}
+
+.hero h1 span {
+  color: #fb315e;
+  text-shadow: 0 0 30px #fb315e77;
+}
+
+.hero h2 {
+  color: #cbd5e1;
+  font-size: 20px;
+  letter-spacing: 5px;
+  margin-top: 17px;
+}
+
+.hero-description {
+  max-width: 440px;
+  color: #94a3b8;
+  font-size: 14px;
+  line-height: 1.8;
+  margin-top: 20px;
+}
+
+.play-button {
+  display: inline-block;
+  margin-top: 30px;
+  padding: 16px 35px;
+  color: white;
+  text-decoration: none;
+  font-weight: 900;
+  letter-spacing: 2px;
+  border-radius: 6px;
+  background: linear-gradient(110deg, #e11d48, #9f1239);
+  box-shadow: 0 7px 25px #e11d4855;
+  transition: .25s;
+}
+
+.play-button:hover {
+  transform: translateY(-5px) scale(1.04);
+  box-shadow: 0 12px 35px #fb315e88;
+}
+
+/* FIGHTER DISPLAY */
+
+.hero-art {
+  position: relative;
+  height: 450px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 800px;
+}
+
+.fighter {
+  position: absolute;
+  bottom: 50px;
+  width: 185px;
+  height: 320px;
+  filter: drop-shadow(0 15px 15px #000);
+  animation: float 3s ease-in-out infinite;
+}
+
+.fighter.left {
+  left: 7%;
+  transform: rotateY(12deg);
+}
+
+.fighter.right {
+  right: 7%;
+  transform: scaleX(-1) rotateY(12deg);
+  animation-delay: .5s;
+}
+
+@keyframes float {
+  0%, 100% { margin-bottom: 0; }
+  50% { margin-bottom: 17px; }
+}
+
+.body-shape {
+  position: absolute;
+  left: 50%;
+  top: 105px;
+  transform: translateX(-50%);
+  width: 85px;
+  height: 130px;
+  border-radius: 30px 30px 15px 15px;
+  background: linear-gradient(90deg, #380c20, #d31d50, #590b29);
+  box-shadow: inset -15px 0 15px #0008;
+}
+
+.right .body-shape {
+  background: linear-gradient(90deg, #0c2348, #2563eb, #081c42);
+}
+
+.head-shape {
+  position: absolute;
+  left: 50%;
+  top: 48px;
+  transform: translateX(-50%);
+  width: 55px;
+  height: 65px;
+  border-radius: 48%;
+  background: linear-gradient(90deg, #8d573c, #edbc91, #855239);
+  box-shadow: inset -10px 0 12px #0005;
+}
+
+.head-shape::before {
+  content: "";
+  position: absolute;
+  top: -8px;
+  left: -4px;
+  width: 63px;
+  height: 27px;
+  background: #111827;
+  clip-path: polygon(0 0,100% 0,85% 65%,45% 100%,15% 70%);
+}
+
+.headband {
+  position: absolute;
+  top: 73px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 62px;
+  height: 8px;
+  background: #38bdf8;
+  z-index: 2;
+}
+
+.right .headband {
+  background: #facc15;
+}
+
+.arm {
+  position: absolute;
+  top: 125px;
+  width: 30px;
+  height: 115px;
+  border-radius: 20px;
+  background: linear-gradient(90deg, #7b4633, #e6aa80, #78432f);
+  transform-origin: top center;
+}
+
+.arm.one {
+  left: 26px;
+  transform: rotate(35deg);
+}
+
+.arm.two {
+  right: 26px;
+  transform: rotate(-55deg);
+}
+
+.leg {
+  position: absolute;
+  top: 220px;
+  width: 35px;
+  height: 105px;
+  border-radius: 12px;
+  background: linear-gradient(90deg, #111827, #475569);
+  transform-origin: top center;
+}
+
+.leg.one {
+  left: 43px;
+  transform: rotate(10deg);
+}
+
+.leg.two {
+  right: 43px;
+  transform: rotate(-12deg);
+}
+
+.power {
+  position: absolute;
+  font-size: 90px;
+  opacity: .8;
+  filter: drop-shadow(0 0 15px currentColor);
+  animation: pulse 1.5s infinite alternate;
+}
+
+.power.one {
+  color: #38bdf8;
+  left: 0;
+  top: 70px;
+}
+
+.power.two {
+  color: #facc15;
+  right: 0;
+  bottom: 70px;
+}
+
+@keyframes pulse {
+  from { transform: scale(.8) rotate(-10deg); opacity: .45; }
+  to { transform: scale(1.15) rotate(10deg); opacity: 1; }
+}
+
+.vs {
+  position: absolute;
+  z-index: 2;
+  font-size: 48px;
+  font-weight: 1000;
+  font-style: italic;
+  color: white;
+  text-shadow: 0 0 20px #ff315b;
+}
+
+/* INFO SECTION */
+
+.info-section {
+  width: 92%;
+  max-width: 1100px;
+  margin: 0 auto 45px;
+}
+
+.section-heading {
+  text-align: center;
+  font-size: 23px;
+  letter-spacing: 4px;
+  margin-bottom: 22px;
+}
+
+.section-heading span {
+  color: #fb315e;
+}
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+}
+
+.feature {
+  padding: 22px 15px;
+  text-align: center;
+  background: linear-gradient(145deg, #1e293b, #101827);
+  border: 1px solid #47556966;
+  border-radius: 10px;
+  box-shadow: 0 10px 25px #0006;
+  transition: .2s;
+}
+
+.feature:hover {
+  transform: translateY(-6px);
+  border-color: #fb315e;
+}
+
+.feature-icon {
+  font-size: 35px;
+  margin-bottom: 12px;
+}
+
+.feature h3 {
+  font-size: 15px;
+  margin-bottom: 9px;
+}
+
+.feature p {
+  font-size: 12px;
+  line-height: 1.6;
+  color: #94a3b8;
+}
+
+/* FOOTER */
+
+footer {
+  text-align: center;
+  padding: 22px;
+  border-top: 1px solid #ffffff1c;
+  color: #64748b;
+  font-size: 10px;
+  letter-spacing: 3px;
+}
+
+/* MOBILE */
+
+@media(max-width: 750px) {
+  .nav-links {
+    gap: 10px;
+  }
+
+  .nav-links a {
+    font-size: 9px;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+    text-align: center;
+    padding-top: 30px;
+  }
+
+  .hero-description {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .hero-art {
+    height: 340px;
+  }
+
+  .fighter {
+    transform: scale(.8);
+    transform-origin: bottom center;
+  }
+
+  .fighter.right {
+    transform: scaleX(-1) scale(.8);
+  }
+
+  .features {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media(max-width: 420px) {
+  .navbar {
+    padding: 12px;
+  }
+
+  .logo {
+    font-size: 21px;
+  }
+
+  .nav-links {
+    gap: 8px;
+  }
+
+  .hero h1 {
+    font-size: 57px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="background"></div>
+
+<!-- NAVIGATION -->
+
+<header class="navbar">
+  <div class="logo">TEKKEN<span>-X</span></div>
+
+  <nav class="nav-links">
+    <a href="#home">HOME</a>
+    <a href="characters.html">CHARACTERS</a>
+    <a href="#features">FEATURES</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+
+<main id="home" class="hero">
+
+  <section class="hero-content">
+
+    <div class="tag">⚡ THE NEXT GENERATION FIGHTING GAME</div>
+
+    <h1>TEKKEN<br><span>-X</span></h1>
+
+    <h2>ENTER THE ARENA</h2>
+
+    <p class="hero-description">
+      Choose your warrior. Master your powers.
+      Challenge the computer or fight your friend
+      in the ultimate fighting arena.
+    </p>
+
+    <a href="characters.html" class="play-button">
+      ⚔ PLAY NOW
+    </a>
+
+  </section>
+
+  <!-- CSS FIGHTER ART -->
+
+  <section class="hero-art">
+
+    <div class="power one">⚡</div>
+    <div class="power two">🔥</div>
+
+    <div class="fighter left">
+      <div class="head-shape"></div>
+      <div class="headband"></div>
+      <div class="body-shape"></div>
+      <div class="arm one"></div>
+      <div class="arm two"></div>
+      <div class="leg one"></div>
+      <div class="leg two"></div>
+    </div>
+
+    <div class="fighter right">
+      <div class="head-shape"></div>
+      <div class="headband"></div>
+      <div class="body-shape"></div>
+      <div class="arm one"></div>
+      <div class="arm two"></div>
+      <div class="leg one"></div>
+      <div class="leg two"></div>
+    </div>
+
+    <div class="vs">VS</div>
+
+  </section>
+
+</main>
+
+<!-- FEATURES -->
+
+<section id="features" class="info-section">
+
+  <h2 class="section-heading">
+    GAME <span>FEATURES</span>
+  </h2>
+
+  <div class="features">
+
+    <div class="feature">
+      <div class="feature-icon">🤖</div>
+      <h3>BOT FIGHT</h3>
+      <p>Challenge a computer-controlled fighter with AI fighting behaviour.</p>
+    </div>
+
+    <div class="feature">
+      <div class="feature-icon">⚔️</div>
+      <h3>1 VS 1 BATTLE</h3>
+      <p>Challenge your friend in local two-player fighting mode.</p>
+    </div>
+
+    <div class="feature">
+      <div class="feature-icon">🔥</div>
+      <h3>UNIQUE POWERS</h3>
+      <p>Choose warriors with electric, fire, ice and shadow abilities.</p>
+    </div>
+
+  </div>
+
+</section>
+
+<footer>
+  TEKKEN-X ARCADE © 2026 • FIGHT WITH HONOUR
+</footer>
+
+</body>
+</html>

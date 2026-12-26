@@ -1,0 +1,458 @@
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  
+  body {
+    background: #080b14;
+    color: white;
+    font-family: "Segoe UI", Arial, sans-serif;
+  }
+  
+  .menu-body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+    background:
+      radial-gradient(ellipse at 50% 45%, #26314e 0%, #11182b 45%, #05070c 100%);
+  }
+  
+  .menu {
+    width: 100%;
+    max-width: 650px;
+    text-align: center;
+  }
+  
+  .logo {
+    font-size: clamp(45px, 9vw, 78px);
+    font-weight: 1000;
+    font-style: italic;
+    letter-spacing: 5px;
+    text-shadow: 0 0 20px #ff315b;
+  }
+  
+  .logo span, .game-header h1 span {
+    color: #ff315b;
+  }
+  
+  .subtitle {
+    color: #94a3b8;
+    letter-spacing: 5px;
+    font-size: 11px;
+    margin: 5px 0 35px;
+  }
+  
+  .fighters-preview {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 35px;
+  }
+  
+  .fighter-card {
+    flex: 1;
+    max-width: 210px;
+    padding: 20px 10px;
+    background: linear-gradient(145deg, #27334a, #111827);
+    border: 1px solid #475569;
+    border-radius: 14px;
+    box-shadow: 0 12px 25px #0009;
+  }
+  
+  .fighter-card.red {
+    border-bottom: 4px solid #ff315b;
+  }
+  
+  .fighter-card.blue {
+    border-bottom: 4px solid #38bdf8;
+  }
+  
+  .fighter-icon {
+    font-size: 65px;
+    filter: drop-shadow(0 8px 8px #000);
+  }
+  
+  .fighter-card h2 {
+    font-size: 17px;
+    margin: 8px 0;
+  }
+  
+  .fighter-card p {
+    font-size: 9px;
+    color: #94a3b8;
+    letter-spacing: 2px;
+  }
+  
+  .versus {
+    font-size: 27px;
+    font-weight: 1000;
+    color: #facc15;
+    font-style: italic;
+  }
+  
+  .choose-title {
+    font-size: 14px;
+    letter-spacing: 4px;
+    margin-bottom: 17px;
+    color: #cbd5e1;
+  }
+  
+  .menu-button {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    width: 100%;
+    padding: 17px 20px;
+    margin: 13px 0;
+    text-align: left;
+    text-decoration: none;
+    color: white;
+    border-radius: 10px;
+    background: linear-gradient(110deg, #25354f, #101827);
+    border: 1px solid #64748b;
+    box-shadow: 0 8px 18px #0008;
+    transition: .2s;
+  }
+  
+  .menu-button:hover {
+    transform: translateY(-4px) scale(1.02);
+    border-color: #fff;
+    box-shadow: 0 10px 30px #ff315b44;
+  }
+  
+  .menu-button > span:first-child {
+    font-size: 30px;
+  }
+  
+  .menu-button b {
+    display: block;
+    font-size: 17px;
+    letter-spacing: 2px;
+  }
+  
+  .menu-button small {
+    display: block;
+    color: #94a3b8;
+    margin-top: 4px;
+  }
+  
+  .arrow {
+    margin-left: auto;
+    font-size: 25px;
+  }
+  
+  .bot-button {
+    border-left: 4px solid #facc15;
+  }
+  
+  .versus-button {
+    border-left: 4px solid #38bdf8;
+  }
+  
+  .footer {
+    margin-top: 30px;
+    color: #64748b;
+    font-size: 10px;
+    letter-spacing: 3px;
+  }
+  
+  .game-body {
+    min-height: 100vh;
+    background:
+      radial-gradient(ellipse at top, #1d2941, #080b14 75%);
+    padding-bottom: 30px;
+  }
+  
+  .game-header {
+    min-height: 65px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 3%;
+    background: #101827;
+    border-bottom: 1px solid #334155;
+  }
+  
+  .game-header h1 {
+    font-size: 25px;
+    font-style: italic;
+    letter-spacing: 3px;
+  }
+  
+  .back-button {
+    color: #fff;
+    text-decoration: none;
+    background: #273449;
+    border: 1px solid #475569;
+    padding: 10px 13px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: bold;
+  }
+  
+  .mode-label {
+    font-size: 11px;
+    color: #facc15;
+    letter-spacing: 2px;
+    font-weight: bold;
+  }
+  
+  .game-container {
+    width: 96%;
+    max-width: 1100px;
+    margin: 20px auto;
+  }
+  
+  .scoreboard {
+    display: grid;
+    grid-template-columns: 1fr 110px 1fr;
+    gap: 12px;
+    align-items: center;
+    padding: 14px;
+    background: #151e2e;
+    border: 1px solid #334155;
+    border-radius: 9px 9px 0 0;
+  }
+  
+  .player-info b {
+    display: block;
+    font-size: 15px;
+    margin-bottom: 8px;
+  }
+  
+  .enemy-info {
+    text-align: right;
+  }
+  
+  .health-track {
+    width: 100%;
+    height: 17px;
+    background: #080b14;
+    border: 1px solid #64748b;
+    overflow: hidden;
+    transform: skewX(-8deg);
+  }
+  
+  .health-fill {
+    height: 100%;
+    width: 100%;
+    transition: width .2s;
+  }
+  
+  .red-fill {
+    background: linear-gradient(90deg, #9f1239, #fb315e, #ff91a8);
+  }
+  
+  .blue-fill {
+    background: linear-gradient(90deg, #7dd3fc, #0284c7, #1d4ed8);
+  }
+  
+  .player-info small {
+    display: block;
+    margin-top: 5px;
+    color: #94a3b8;
+    font-size: 9px;
+    letter-spacing: 2px;
+  }
+  
+  .center-score {
+    text-align: center;
+  }
+  
+  .center-score > div:first-child {
+    font-size: 10px;
+    color: #facc15;
+    font-weight: bold;
+  }
+  
+  #timer {
+    font-size: 34px;
+    font-weight: 1000;
+    font-variant-numeric: tabular-nums;
+  }
+  
+  .center-score small {
+    font-size: 9px;
+    color: #94a3b8;
+  }
+  
+  .arena {
+    width: 100%;
+    position: relative;
+    overflow: hidden;
+    border: 2px solid #475569;
+    background: #0b1020;
+    box-shadow: 0 15px 40px #0009;
+  }
+  
+  #game {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 25 / 14;
+  }
+  
+  .announcement {
+    position: absolute;
+    inset: 0;
+    background: #030712bb;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    gap: 15px;
+    z-index: 3;
+  }
+  
+  .announcement h2 {
+    color: #facc15;
+    font-size: clamp(25px, 5vw, 45px);
+    font-style: italic;
+    text-shadow: 0 0 20px #facc15;
+  }
+  
+  .announcement p {
+    font-size: 12px;
+    color: #cbd5e1;
+    letter-spacing: 3px;
+  }
+  
+  .start-button {
+    padding: 14px 35px;
+    color: white;
+    background: linear-gradient(135deg, #e11d48, #9f1239);
+    border: 1px solid #fb7185;
+    border-radius: 7px;
+    font-weight: 900;
+    font-size: 15px;
+    cursor: pointer;
+    box-shadow: 0 5px 25px #e11d4855;
+  }
+  
+  .start-button:hover {
+    transform: scale(1.07);
+  }
+  
+  .game-actions {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin: 13px 0;
+    flex-wrap: wrap;
+  }
+  
+  .utility-button, .touch-pad button {
+    color: white;
+    background: #263449;
+    border: 1px solid #64748b;
+    padding: 10px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+  }
+  
+  .utility-button:hover, .touch-pad button:hover {
+    background: #475569;
+  }
+  
+  .controls {
+    background: #131c2c;
+    border: 1px solid #334155;
+    border-radius: 8px;
+    padding: 15px;
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  
+  .controls b {
+    color: #facc15;
+    font-size: 12px;
+    letter-spacing: 1px;
+  }
+  
+  .controls p {
+    color: #cbd5e1;
+    font-size: 11px;
+    margin-top: 8px;
+  }
+  
+  .touch-pad {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 12px;
+  }
+  
+  .touch-pad button {
+    min-width: 42px;
+    padding: 11px 9px;
+    touch-action: none;
+    user-select: none;
+    font-size: 11px;
+  }
+  
+  .two-controls {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  
+  .two-controls > div:first-child {
+    border-right: 1px solid #475569;
+    padding-right: 10px;
+  }
+  
+  @media(max-width: 600px) {
+    .game-header {
+      flex-wrap: wrap;
+    }
+  
+    .game-header h1 {
+      font-size: 19px;
+    }
+  
+    .mode-label {
+      font-size: 9px;
+    }
+  
+    .scoreboard {
+      grid-template-columns: 1fr 65px 1fr;
+      gap: 6px;
+      padding: 8px;
+    }
+  
+    .player-info b {
+      font-size: 11px;
+    }
+  
+    .health-track {
+      height: 12px;
+    }
+  
+    #timer {
+      font-size: 26px;
+    }
+  
+    .controls {
+      padding: 10px;
+    }
+  
+    .two-controls {
+      grid-template-columns: 1fr;
+    }
+  
+    .two-controls > div:first-child {
+      border-right: 0;
+      border-bottom: 1px solid #475569;
+      padding-bottom: 15px;
+    }
+  }
+  

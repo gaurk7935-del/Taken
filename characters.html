@@ -1,0 +1,176 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TEKKEN-X | Character Select</title>
+<link rel="stylesheet" href="style.css">
+<style>
+body { min-height:100vh; padding:25px 12px; }
+.select-page { max-width:850px; margin:auto; text-align:center; }
+.select-page h1 {
+  font-size:38px; font-style:italic; color:#fff;
+  text-shadow:0 0 15px #fb315e;
+}
+.select-page h1 span { color:#fb315e; }
+.select-page > p { color:#94a3b8; margin:10px 0 25px; letter-spacing:2px; font-size:12px; }
+.select-panel {
+  background:#131c2c; border:1px solid #475569;
+  border-radius:12px; padding:20px; margin:15px 0;
+  text-align:left;
+}
+.select-panel h2 { font-size:17px; margin-bottom:15px; }
+.select-panel label { display:block; color:#facc15; font-size:12px; margin-bottom:8px; }
+.select-panel select {
+  width:100%; padding:13px; color:white;
+  background:#263449; border:1px solid #64748b;
+  border-radius:7px; font-size:15px;
+}
+.character-preview {
+  display:flex; gap:15px; align-items:center;
+  margin-top:18px; padding:15px;
+  background:#080f1d; border-radius:8px;
+}
+.character-symbol {
+  width:85px; height:85px; flex-shrink:0;
+  display:grid; place-items:center;
+  font-size:45px; border-radius:12px;
+  background:linear-gradient(145deg,#334155,#101827);
+}
+.character-details h3 { font-size:20px; }
+.character-details p { color:#94a3b8; font-size:12px; margin-top:6px; }
+.character-details strong { color:#facc15; }
+.start-options { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:22px; }
+.start-options button {
+  padding:17px 8px; border:0; border-radius:8px;
+  color:white; font-weight:bold; font-size:14px;
+  cursor:pointer; background:linear-gradient(120deg,#e11d48,#9f1239);
+}
+.start-options button:last-child {
+  background:linear-gradient(120deg,#0284c7,#1e40af);
+}
+.back-link {
+  display:inline-block; color:#cbd5e1;
+  text-decoration:none; margin-top:25px;
+  padding:12px 20px; background:#263449;
+  border-radius:7px;
+}
+@media(max-width:500px) {
+  .start-options { grid-template-columns:1fr; }
+}
+</style>
+</head>
+<body>
+
+<main class="select-page">
+  <h1>TEKKEN<span>-X</span></h1>
+  <p>CHOOSE YOUR FIGHTERS</p>
+
+  <section class="select-panel">
+    <h2>🔴 PLAYER 1</h2>
+    <label for="fighter1">SELECT YOUR CHARACTER</label>
+    <select id="fighter1">
+      <option value="kazuya">KAZUYA-X</option>
+      <option value="jin">JIN-V</option>
+      <option value="blaze">BLAZE</option>
+      <option value="frost">FROST</option>
+    </select>
+
+    <div class="character-preview">
+      <div class="character-symbol" id="symbol1">⚡</div>
+      <div class="character-details">
+        <h3 id="name1">KAZUYA-X</h3>
+        <p>POWER: <strong id="power1">ELECTRIC</strong></p>
+        <p id="description1">Lightning strike and powerful knockback.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="select-panel">
+    <h2>🔵 PLAYER 2 / COMPUTER</h2>
+    <label for="fighter2">SELECT OPPONENT</label>
+    <select id="fighter2">
+      <option value="jin">JIN-V</option>
+      <option value="kazuya">KAZUYA-X</option>
+      <option value="blaze">BLAZE</option>
+      <option value="frost">FROST</option>
+    </select>
+
+    <div class="character-preview">
+      <div class="character-symbol" id="symbol2">🌑</div>
+      <div class="character-details">
+        <h3 id="name2">JIN-V</h3>
+        <p>POWER: <strong id="power2">SHADOW</strong></p>
+        <p id="description2">Shadow burst and rage reduction.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="start-options">
+    <button onclick="startGame('bot')">🤖 BOT FIGHT</button>
+    <button onclick="startGame('versus')">⚔️ 1 VS 1 PLAYER</button>
+  </div>
+
+  <a href="index.html" class="back-link">◀ BACK TO MAIN MENU</a>
+</main>
+
+<script>
+const characters = {
+  kazuya: {
+    name:"KAZUYA-X",
+    power:"ELECTRIC",
+    symbol:"⚡",
+    description:"Lightning strike and powerful knockback."
+  },
+  jin: {
+    name:"JIN-V",
+    power:"SHADOW",
+    symbol:"🌑",
+    description:"Shadow burst and rage reduction."
+  },
+  blaze: {
+    name:"BLAZE",
+    power:"FIRE",
+    symbol:"🔥",
+    description:"Fire explosion and extra damage."
+  },
+  frost: {
+    name:"FROST",
+    power:"ICE",
+    symbol:"❄️",
+    description:"Ice blast and longer freeze stun."
+  }
+};
+
+function updatePreview(number) {
+  const id = document.getElementById("fighter" + number).value;
+  const c = characters[id];
+
+  document.getElementById("name" + number).textContent = c.name;
+  document.getElementById("power" + number).textContent = c.power;
+  document.getElementById("symbol" + number).textContent = c.symbol;
+  document.getElementById("description" + number).textContent = c.description;
+}
+
+document.getElementById("fighter1").addEventListener("change", () => updatePreview(1));
+document.getElementById("fighter2").addEventListener("change", () => updatePreview(2));
+
+function startGame(mode) {
+  const p1 = document.getElementById("fighter1").value;
+  const p2 = document.getElementById("fighter2").value;
+
+  const params = new URLSearchParams({
+    p1: p1,
+    p2: p2
+  });
+
+  location.href = mode + ".html?" + params.toString();
+}
+
+updatePreview(1);
+updatePreview(2);
+</script>
+
+</body>
+</html>
